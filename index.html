@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nethmi 💫</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #0f172a, #020617);
+    color: white;
+    overflow: hidden;
+}
+
+/* Falling elements */
+.fall {
+    position: fixed;
+    top: -10px;
+    font-size: 18px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* MAIN */
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    text-align: center;
+    max-width: 500px;
+    padding: 30px;
+    animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: #c4b5fd;
+}
+
+p {
+    line-height: 1.7;
+    white-space: pre-line;
+    opacity: 0.9;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: 1px solid #c4b5fd;
+    background: transparent;
+    color: #c4b5fd;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c4b5fd;
+    color: black;
+}
+
+img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin-top: 20px;
+    object-fit: cover;
+    box-shadow: 0 0 25px rgba(196,181,253,0.7);
+}
+
+/* Music button */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #c4b5fd;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.hidden { display:none; }
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 Falling hearts & flowers -->
+<script>
+function createFall(){
+    const items = ["🌸","💖","✨","💗"];
+    const el = document.createElement("div");
+    el.classList.add("fall");
+    el.innerText = items[Math.floor(Math.random()*items.length)];
+    el.style.left = Math.random()*100+"vw";
+    el.style.animationDuration = (4 + Math.random()*4)+"s";
+    el.style.fontSize = (14 + Math.random()*16)+"px";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+}
+setInterval(createFall,300);
+</script>
+
+<!-- 🎵 Music -->
+<audio id="music" src="song.mp3" loop></audio>
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<!-- SCREEN 1 -->
+<div class="container" id="s1">
+<div class="card">
+<h1>🎁 I made something for you</h1>
+<p>Not something big… just something from the heart.</p>
+<button onclick="next('s1','s2')">Start</button>
+</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="container hidden" id="s2">
+<div class="card">
+<h1>🌍 The world got luckier since</h1>
+<p id="days"></p>
+<p>April 27, 2004</p>
+<button onclick="next('s2','s3')">Continue</button>
+</div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="container hidden" id="s3">
+<div class="card">
+<h1>✨ Nethmi Kawya</h1>
+<img src="her.jpg">
+<p>Psychologist 💭</p>
+<button onclick="next('s3','s4')">Next</button>
+</div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="container hidden" id="s4">
+<div class="card">
+<h1>💌 A few words</h1>
+<p>
+Some people come into this world and just exist…  
+but some feel like they were sent with something more.  
+
+You feel like one of those rare souls —  
+like an angel who quietly chose to walk among people.  
+
+The way you care, the way you understand,  
+the way you carry kindness without expecting anything back…  
+it’s something not everyone has.  
+
+You don’t just help people…  
+you make them feel seen, safe, and understood.  
+
+And that kind of presence is rare.  
+Beautiful in a way words don’t fully capture.
+</p>
+<button onclick="next('s4','s5')">Next</button>
+</div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="container hidden" id="s5">
+<div class="card">
+<h1>💫 And honestly…</h1>
+<p>
+The world didn’t just become better the day you were born…  
+it became softer, warmer, and a little more meaningful.  
+
+And I’m really glad…  
+that someone like you exists in it 🙂
+</p>
+<button onclick="finalScreen()">Finish</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="container hidden" id="final">
+<div class="card">
+<h1>🎉 Happy Birthday Kawya 💖</h1>
+<p>Hope this made you smile… even just a little.</p>
+</div>
+</div>
+
+<script>
+function next(a,b){
+    document.getElementById(a).classList.add("hidden");
+    document.getElementById(b).classList.remove("hidden");
+}
+
+function finalScreen(){
+    document.getElementById("s5").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    document.getElementById("music").play();
+}
+
+/* days counter */
+const start = new Date("2004-04-27");
+const now = new Date();
+const days = Math.floor((now - start)/(1000*60*60*24));
+document.getElementById("days").innerText = days + " days";
+
+/* music toggle */
+let playing = false;
+function toggleMusic(){
+    const m = document.getElementById("music");
+    if(playing){ m.pause(); }
+    else{ m.play(); }
+    playing = !playing;
+}
+</script>
+
+</body>
+</html>
